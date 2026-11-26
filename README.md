@@ -58,13 +58,6 @@ flowchart LR
    * Cross-entropy loss weighted to help rare categories
    * Epoch with the best macro-F1 is kept
 
-
-
-To check the attention layer is right, [`src/compare_attention.py`](src/compare_attention.py) copies its
-weights into PyTorch's own `nn.MultiheadAttention` and compares the outputs. They agree to within about
-1e-7, with and without the padding mask.
-
-
 ### Tech Stack
 
 [![Python][python-badge]][python-url] [![PyTorch][pytorch-badge]][pytorch-url] [![scikit-learn][sklearn-badge]][sklearn-url] [![pandas][pandas-badge]][pandas-url] [![NLTK][nltk-badge]][nltk-url]
@@ -101,7 +94,7 @@ Full dataset, 80/20 split, 5 epochs:
 | **32 categories: + GloVe** | **61.4%** | **0.54** |
 
 <details>
-  <summary>Why 32 categories, not 42</summary>
+  <summary>Why 32 categories not 42</summary>
 
 HuffPost renamed several sections over the years, so the raw data has the same category under old and new
 names (for example WORLDPOST, THE WORLDPOST and WORLD NEWS). Merging the 10 old names into their current
@@ -111,7 +104,7 @@ ones takes 42 categories down to 32, raising accuracy from 52.9% to 61.4%.
 
 ### Training curves
 
-Over a 10-epoch run, validation loss is lowest at epoch 3 and rises after that while training loss keeps
+Over a 10-epoch run, validation loss is lowest at epoch 3, and rises after that, while training loss keeps
 falling, so the model starts to overfit.
 
 ![Training curves](outputs/training_curves_full.png)
