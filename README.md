@@ -31,16 +31,27 @@ with GloVe vectors, passed through a hand-written multi-head self-attention laye
 - **Model**: 
 ```mermaid
 flowchart LR
-    B["Glove<br/>Embeddings"]
-    B --> C[Multi-head<br/>self attention]
-    C --> D[Flatten word vectors]
+  W --> X
+  X --> Y
+  subgraph W[Words to vectors]
+    direction TD
+    B["GloVe Embeddings"]
+  end
+  subgraph X[Context]
+    direction TD
+    C[Multi-head self attention]
+  end
+  subgraph Y[Classifier]
+    direction TD
+    D[Flatten word vectors]
     D --> E["Dropout (30%)"]
     E --> F[Compress to hidden layer]
     F --> G[Apply Sigmoid function]
     G --> H["Dropout (30%)"]
     H --> I[Score each category]
-    I --> J[Highest score is prediction]
-```
+  end
+  Y --> J[Highest score is prediction]
+  ```
 - **Training**:
    * 80/20 train/validation split
    * Adam optimiser, lr = 0.001, batch size = 256, epochs = 5
